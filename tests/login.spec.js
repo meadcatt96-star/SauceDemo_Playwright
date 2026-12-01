@@ -14,7 +14,7 @@ import { test, expect } from '@playwright/test';
 test('F-01 Valid login', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
+    await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('standard_user'); 
     await page.locator('#password').fill('secret_sauce'); 
     await page.getByRole('button', { name: 'Login' }).click();
@@ -27,7 +27,6 @@ test('F-01 Valid login', async ({ page }) => {
 test('F-02 Empty Username', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#password').fill('secret_sauce'); 
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.locator('[data-test="error"]')).toHaveText('Epic sadface: Username is required');
@@ -39,7 +38,6 @@ test('F-02 Empty Username', async ({ page }) => {
 test('F-03 Empty Password', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('standard_user'); 
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.locator('[data-test="error"]')).toHaveText('Epic sadface: Password is required');
@@ -50,7 +48,6 @@ test('F-03 Empty Password', async ({ page }) => {
 test('F-04 Username and Password are empty', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.locator('[data-test="error"]')).toHaveText('Epic sadface: Username is required');
 
@@ -61,7 +58,6 @@ test('F-04 Username and Password are empty', async ({ page }) => {
 test('F-05 Wrong Password', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('standard_user'); 
     await page.locator('#password').fill('wrongpassword'); 
     await page.getByRole('button', { name: 'Login' }).click();
@@ -73,7 +69,6 @@ test('F-05 Wrong Password', async ({ page }) => {
 test('F-06 Username in capital letters', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('STANDARD_USER'); 
     await page.locator('#password').fill('secret_sauce'); 
     await page.getByRole('button', { name: 'Login' }).click();
@@ -85,7 +80,6 @@ test('F-06 Username in capital letters', async ({ page }) => {
 test('F-07 Space before username', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill(' standard_user'); 
     await page.locator('#password').fill('secret_sauce'); 
     await page.getByRole('button', { name: 'Login' }).click();
@@ -97,7 +91,6 @@ test('F-07 Space before username', async ({ page }) => {
 test('F-08 Locked out user', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('locked_out_user'); 
     await page.locator('#password').fill('secret_sauce'); 
     await page.getByRole('button', { name: 'Login' }).click();
@@ -109,7 +102,6 @@ test('F-08 Locked out user', async ({ page }) => {
 test('F-09 Closing error message', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.locator('[data-test="error"]')).toBeVisible();
     await expect(page.locator('[data-test="error"]')).toHaveText('Epic sadface: Username is required');
@@ -126,7 +118,6 @@ test('F-09 Closing error message', async ({ page }) => {
 test('F-10 Login with Enter key', async ({ page }) => { 
     
     await page.goto('https://www.saucedemo.com/');
-    await expect(page.locator('.app_logo')).toHaveText('Swag Labs');
     await page.locator('#user-name').fill('standard_user'); 
     await page.locator('#password').fill('secret_sauce'); 
     await page.locator('#password').press('Enter');

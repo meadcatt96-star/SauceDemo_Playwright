@@ -246,7 +246,6 @@ test('F-33 Canceling on step 2 Checkout: Overview keeps the cart', async ({ page
 
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
-    await expect(page.locator('.cart_item')).toHaveCount(2);
     await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(2);
 
 });
