@@ -250,7 +250,7 @@ test('F-33 Canceling on step 2 Checkout: Overview keeps the cart', async ({ page
 
 });
 
-test('F-34 Checkout with empty card is not allowed (bug SAUCE-03)', async ({ page }) => {
+test('F-34 Checkout with empty cart is not allowed (bug SAUCE-03)', async ({ page }) => {
     test.fail();
     
     await expect(page.locator('.shopping_cart_link')).toHaveAttribute('aria-label', 'Cart, empty');

@@ -1,0 +1,450 @@
+﻿Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Labels,Labels,Labels,Labels,Labels,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Attachment,Attachment,Attachment,Attachment,Custom field (Development),Custom field (Issue color),Custom field (Rank),Custom field (Severity),Custom field (Start date),Custom field (Story point estimate),Custom field (Team),Custom field (Vulnerability),Comment,Comment,Status category,Status category changed
+Checkout accepts a First Name made only of spaces,SAUCE-1,10003,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Medium,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 2:19 PM,26/Nov/26 12:38 PM,26/Nov/26 12:38 PM,,,0,checkout,FUNCTIONAL,run-1,validation,,"*Frequency:* 3/3 
+
+*Summary:* On the Checkout: Your Information page, First Name field accepts input of only spaces. The customer moves on to Checkout: Overview, so an order can be placed without a customer name.
+
+*Preconditions:* Logged in as {{standard_user}}, 2 items added to the cart, Checkout page is open.
+
+*Steps:* 
+
+# In the text box, type 3 spaces in First Name field
+# Type ""_Morgan_"" in Last Name field
+# Type _66100_ in Zip/Postal Code
+# Click Continue
+
+*Expected result:* A red bar appears below Zip/Postal Code field:""Error: First Name is required"",
+All fields show a red X icon. The customer is on the checkout page.
+
+*Actual result:* 
+
+# The app moves on to step 2 - Checkout: Overview,
+# The column headers are QTY and Description.
+# 2 rows: Each shows quantity 1, the name (green link), the description, and the price,
+# Payment Information, Shipping Information, Price Total, Item total, Tax, and Total are displayed,
+# 2 buttons at the bottom: Cancel (left) and Finish (right).
+
+*Related test:* F-28 (Run 1, SauceDemoTesting sheet).
+
+*Note:* An empty First Name is not accepted (F-26 Pass), the field checks an empty input and does not
+
+!Screen Recording 2026-11-25 at 15.09.04.mov|width=667,alt=""Screen Recording 2026-11-25 at 15.09.04.mov""!
+
+ trim spaces. Last Name field does not trim spaces as well. Inspection does not reveal the error.
+
+!Screenshot 2026-11-25 at 15.02.32.png|width=667,alt=""Screenshot 2026-11-25 at 15.02.32.png""!
+
+!Screen Recording 2026-11-25 at 15.00.17.mov|width=667,alt=""Screen Recording 2026-11-25 at 15.00.17.mov""!","Chrome 156.0.8078.74; macOS 15.7.3; MacBook; [https://www.saucedemo.com|https://www.saucedemo.com|smart-link]  ; user {{standard_user}} ; Build 1 (Run 1, 2026-11-21)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 3:21 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 15.00.17.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10004,25/Nov/26 3:21 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 15.09.04.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10003,25/Nov/26 3:21 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-25 at 15.02.32.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10005,,{},,0|i0000e:,Major,,,,,,,To Do,25/Nov/26 2:19 PM
+Zip/Postal code validates input with letters in the Checkout form,SAUCE-2,10004,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Medium,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 3:26 PM,26/Nov/26 12:38 PM,26/Nov/26 12:38 PM,,,0,checkout,FUNCTIONAL,run-1,validation,,"*Frequency:* 3/3 
+
+*Summary:* On the Checkout: Your Information page, Zip/Postal code field accepts input with letters. The customer moves on to Checkout: Overview, so an order can be placed without a correct postal code.
+
+*Preconditions:* Logged in as {{standard_user}}, 2 items added to the cart, Checkout page is open.
+
+*Steps:* 
+
+# In the text box, type ""_Dexter_"" in First Name field
+# Type ""_Morgan_"" in Last Name field
+# Type 66fdr!! in Zip/Postal Code
+# Click Continue
+
+*Expected result:* A red bar appears below Zip/Postal Code field: ""Error: Postal Code is required"",
+All fields show a red X icon. The customer is on the checkout page.
+
+*Actual result:* 
+
+# The app moves on to step 2 - Checkout: Overview,
+# The column headers are QTY and Description.
+# 2 rows: Each shows quantity 1, the name (green link), the description, and the price,
+# Payment Information, Shipping Information, Price Total, Item total, Tax, and Total are displayed,
+# 2 buttons at the bottom: Cancel (left) and Finish (right)
+
+*Related test:* F-29 (Run 1, SauceDemoTesting sheet).
+
+*Note:* An empty Zip/Postal Code is not accepted (F-27 Pass), the field checks an empty input and does not trim spaces (SAUCE-1 bug). Inspection of the source code does not show the error.
+
+!Screen Recording 2026-11-25 at 15.34.22.mov|width=667,alt=""Screen Recording 2026-11-25 at 15.34.22.mov""!
+
+!Screen Recording 2026-11-25 at 15.36.11.mov|width=667,alt=""Screen Recording 2026-11-25 at 15.36.11.mov""!","Chrome 156.0.8078.74; 
+
+macOS 15.7.3 MacBook; 
+
+ [https://www.saucedemo.com|https://www.saucedemo.com|smart-link] 
+
+user {{standard_user}}
+
+Build 1 (Run 1, 2026-11-21)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 3:40 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 15.34.22.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10007,25/Nov/26 3:40 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 15.36.11.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10006,,,{},,0|i0000n:,Major,,,,,,,To Do,25/Nov/26 3:26 PM
+Checkout is allowed with an empty cart,SAUCE-3,10005,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Medium,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 4:03 PM,26/Nov/26 12:39 PM,26/Nov/26 12:38 PM,,,0,cart,checkout,FUNCTIONAL,run-1,,"*Frequency:* 3/3 
+
+*Summary:* When clicked on a cart icon on the main Product page, the customer has an option to Checkout the empty cart.
+
+*Preconditions:* Logged in as {{standard_user}}, the cart is empty.
+
+*Steps:* 
+
+# Click the empty cart icon
+# Click Checkout button
+# Fill in the text box: ""_Dexter_"", ""_Morgan_"", _66100_
+# Click Continue button
+
+*Expected result:* Checkout shouldn’t be possible or there should be an error message “Your cart is empty”.
+
+*Actual result:* 
+
+# The app moves on to step 2 - Checkout: Overview,
+# The column headers are QTY and Description.
+# The cart is empty
+# Payment Information,
+Shipping Information,
+Price Total,
+Item total ($0),
+Tax ($0.00),
+and Total ($0.00) are displayed,
+# 2 buttons at the bottom: Cancel (left) and Finish (right)
+
+*Related test:* F-34 (Run 1, SauceDemoTesting sheet).
+
+*Note:* Inspection of the source code does not show the error.
+
+!Screenshot 2026-11-25 at 16.31.38.png|width=667,alt=""Screenshot 2026-11-25 at 16.31.38.png""!
+
+!Screen Recording 2026-11-25 at 16.33.06.mov|width=667,alt=""Screen Recording 2026-11-25 at 16.33.06.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [https://www.saucedemo.com|https://www.saucedemo.com|smart-link] 
+
+user {{standard_user}} 
+
+Build 1 (Run 1, 2026-11-21)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 4:35 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 16.33.06.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10009,25/Nov/26 4:35 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-25 at 16.31.38.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10008,,,{},,0|i0000o:,Major,,,,,,,To Do,25/Nov/26 4:03 PM
+"In the Checkout: Overview, Item Total number is not rounded ($121.94999999999999)",SAUCE-4,10006,Bug,Done,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Low,Done,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 4:39 PM,26/Nov/26 12:38 PM,26/Nov/26 12:37 PM,25/Nov/26 6:54 PM,,0,calculation,checkout,FUNCTIONAL,run-1,,"*Frequency:* 3/3 
+
+*Summary:* After choosing a sorting option (Price “low to high”) and adding some items in a specific order, the Checkout: Overview page displays ""Item total"" with floating addition where the number must be rounded.
+
+
+*Preconditions:* Logged in as {{standard_user}}, the cart is empty.
+
+*Steps:* 
+
+# On the Products page, Sort ""Price (low to high)""
+# Add in this exact order: ""Bike Light"", ""Bolt T-Shirt"",
+""Test.allTheThings() T-Shirt (Red)"", ""Backpack"", ""Fleece Jacket""
+# Go to Checkout
+# Fill in the text box: ""_Dexter_"", ""_Morgan_"", _66100_
+# Click Continue
+# See ""Item total""
+
+*Expected result:* ""Item total"" should be $121.95.
+
+*Actual result:*  ""Item total"" shows floating addition in Item total: $121.94999999999999
+
+*Related test:* F-35 (Run 1, SauceDemoTesting sheet).
+
+*Note:* Found through exploratory session on checkout prices. Inspection showed that the item total is rendered as [""Item total: $"", a], while Tax and Total are rounded. Value of a at a breakpoint: 121.94999999999999 (see Case Study F-35).
+
+!Screenshot 2026-11-23 at 13.13.20.png|width=387,alt=""Screenshot 2026-11-23 at 13.13.20.png""!
+
+!Screenshot 2026-11-23 at 13.38.14.png|width=667,alt=""Screenshot 2026-11-23 at 13.38.14.png""!
+
+!Screenshot 2026-11-23 at 13.47.02.png|width=667,alt=""Screenshot 2026-11-23 at 13.47.02.png""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [Swag Labs|https://www.saucedemo.com/]
+
+user {{standard_user}}
+
+Build 1 (Run 1, 2026-11-21)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 6:52 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-23 at 13.13.20.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10011,25/Nov/26 6:52 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-23 at 13.38.14.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10010,25/Nov/26 6:52 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-23 at 13.47.02.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10012,25/Nov/26 7:05 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-23 at 21.47.33.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10013,{},,0|i0000w:,Normal,,,,,25/Nov/26 6:48 PM;712020:4b16fa22-4795-4691-a48e-3265e31a03a9;Case Study F-35 [https://docs.google.com/spreadsheets/d/1GLKsUButmkwKSo1LBhOSOR1-CrPkuicX-_PEYzqao9U/edit?usp=sharing|https://docs.google.com/spreadsheets/d/1GLKsUButmkwKSo1LBhOSOR1-CrPkuicX-_PEYzqao9U/edit?usp=sharing|smart-link] ,"25/Nov/26 7:05 PM;712020:4b16fa22-4795-4691-a48e-3265e31a03a9;*Analysis:* Inspected the totals function in the minified JS (Sources, filter {{orderTotal}}). Tax and Total use {{toFixed(2)}}; Item total doesn’t. Confirmed floating-point addition in the Console.
+
+
+*Solution:* Conducted to practice retest + regression. The likely fix applied {{(toFixed(2)) }}locally with Chrome Local Overrides, (i.e. a “Run 2 - Build 2” in my browser).
+
+!Screenshot 2026-11-23 at 21.47.33.png|width=635,alt=""Screenshot 2026-11-23 at 21.47.33.png""!
+
+
+*Result:* Retested F-35 with a Pass. Regression run of 39 tests - 35 passed, 0 regressions, 4 known bugs still open.",Done,25/Nov/26 6:54 PM
+Reset App State option in the Menu does not reset the app,SAUCE-5,10007,Bug,In Review,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Low,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 7:11 PM,26/Nov/26 2:25 PM,26/Nov/26 2:24 PM,,,0,FUNCTIONAL,menu,run-1,Run-3,session,"*Frequency:* 3/3
+
+*Summary:* On the main Products page, there’s a hamburger button (top left) that allows to choose a Reset App State option. If the customer adds an item to the cart and reset the app, the item remains added, but the cart clears out and appears empty.
+
+*Preconditions:* Logged in as {{standard_user}}, Products page is open.
+
+*Steps:*
+
+# Add ""Sauce Labs Fleece Jacket"" to the cart.
+# Click the hamburger button
+# Click Reset App State
+# Click X to close the menu.
+# Look at the cart icon and at the item’s button without reloading
+
+*Expected result:* The cart icon has no number and the item's button says ""Add to cart""
+
+*Actual result:* The cart icon has no number and its empty, but the item's button says ""Remove"" in red.
+
+*Related test:* F-37 (Run 1, SauceDemoTesting sheet).
+
+*Note:* The bug persists with all 6 items added to the cart. After the app resets, the cart is empty, but the items remain added with the option to remove them.
+
+!Screen Recording 2026-11-25 at 19.28.17.mov|width=667,alt=""Screen Recording 2026-11-25 at 19.28.17.mov""!
+
+!Screen Recording 2026-11-25 at 19.29.13.mov|width=667,alt=""Screen Recording 2026-11-25 at 19.29.13.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [Swag Labs|https://www.saucedemo.com/]
+
+user {{standard_user}}
+
+Build 1 (Run 1, 2026-11-21)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 7:32 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 19.28.17.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10015,25/Nov/26 7:32 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 19.29.13.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10014,,,{},,0|i0001b:,Minor,,,,,"26/Nov/26 2:25 PM;712020:4b16fa22-4795-4691-a48e-3265e31a03a9;In Run - 3, the bug is STILL OPEN.",,In Progress,26/Nov/26 2:24 PM
+All products show the same image,SAUCE-6,10008,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Medium,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 7:43 PM,26/Nov/26 12:39 PM,26/Nov/26 12:39 PM,,,0,problem_user,products,REGRESSION,Run-3,,"*Frequency:* 3/3
+
+*Summary:* Every product card on the Products page shows the same picture, so customers can’t see what they’re buying.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# Check each of the 6 cards one by one
+
+*Expected result:* each product shows its own image (backpack, bike light, T-shirt, etc.), as for {{standard_user}}
+
+# Each card has a different image,
+# Each name is a green link,
+# Each has a short description
+# Each has a price with $ and two decimals.
+
+*Actual result:* All 6 cards show the same image of a dog with a ball. Each has a price with $ and two decimals and each name is a green link.
+
+*Related test:* F-12 (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (F-12 passed)
+
+!Screenshot 2026-11-24 at 13.43.08.png|width=667,alt=""Screenshot 2026-11-24 at 13.43.08.png""!
+
+!Screenshot 2026-11-24 at 13.44.07.png|width=667,alt=""Screenshot 2026-11-24 at 13.44.07.png""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 8:04 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-24 at 13.43.08.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10016,25/Nov/26 8:04 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-24 at 13.44.07.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10017,,,{},,0|i0001i:,Major,,,,,,,To Do,25/Nov/26 7:43 PM
+Product descriptions don’t match product names,SAUCE-7,10009,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,High,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,25/Nov/26 8:33 PM,26/Nov/26 12:40 PM,26/Nov/26 12:40 PM,,,0,problem_user,products,REGRESSION,Run-3,,"*Frequency:* 3/3
+
+*Summary:* On the Products page, at least one product’s description belongs to a different product.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# Check each of the 6 cards one by one
+# Read the name and description of each product card
+
+*Expected result:* When clicked on the name of a product listed, the customer accesses and sees the details of each product: /inventory-item.html?id= A product name, image, and description in /inventory-item must correspond to the name of the product listed on the Products page. Each description describes the product named above it as for {{standard_user}}
+
+*Actual result:* All 6 items with their names, images, and descriptions do not correspond to the names of the products listed on the Products page.
+
+*Related test:* F-12 (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (F-12 passed)
+
+*Notes:* 
+
+# There’s a mismatch in item IDs in /inventory-item.html?id= For example, if the customer clicks on the first listed product, its ID will show /inventory-item.html?id=5. For{{standard_use}}, the ID for this item is =4. 
+# The description field for “Sauce Labs Fleece Jacket” (id=6) is populated, but it shows a corrupted text + price number and “Not Found” error. 
+!Screenshot 2026-11-25 at 21.04.06.png|width=643,alt=""Screenshot 2026-11-25 at 21.04.06.png""!
+
+
+
+!Screen Recording 2026-11-25 at 20.49.37.mov|width=667,alt=""Screen Recording 2026-11-25 at 20.49.37.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,25/Nov/26 9:08 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-25 at 20.49.37.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10019,25/Nov/26 9:08 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-25 at 21.04.06.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10018,,,{},,0|i0001w:,Major,,,,,,,To Do,25/Nov/26 8:33 PM
+Product sorting option is nonresponsive,SAUCE-8,10010,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Medium,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,26/Nov/26 12:16 PM,26/Nov/26 12:36 PM,26/Nov/26 12:44 PM,,,0,problem_user,products,REGRESSION,Run-3,Sorting,"*Frequency:* 3/3
+
+*Summary:* Choosing any sort option on the Products page shows the list in A–Z default order.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# Click the sort drop-down (top right)
+# Choose “Name (Z to A)”
+# Repeat with “Price (low to high)” and “Price (high to low)”
+
+*Expected result:* 
+
+# Name (Z to A): first item Test.allTheThings() T-Shirt (Red)
+# Price (low to high): first $7.99 (Onesie)
+# Price (high to low): first $49.99 (Fleece Jacket)
+
+*Actual result:* For all three options the list remains A–Z (“Sauce Labs Backpack” first). The drop-dow. label does not change to the chosen option. 
+
+*Related test:* F-14, F-15, F-16. (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (All three passed)
+
+
+
+!Screen Recording 2026-11-26 at 12.35.54.mov|width=667,alt=""Screen Recording 2026-11-26 at 12.35.54.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,26/Nov/26 12:36 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-26 at 12.35.54.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10020,,,,{},,0|i00022:,Major,,,,,,,To Do,26/Nov/26 12:16 PM
+Clicking a product opens the details of a different product,SAUCE-9,10011,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,High,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,26/Nov/26 12:44 PM,26/Nov/26 12:56 PM,26/Nov/26 12:57 PM,,,0,problem_user,products,REGRESSION,Run-3,,"*Frequency:* 3/3
+
+*Summary:* Clicking “Sauce Labs Bike Light” item opens the detail page of “Sauce Labs Bolt T-Shirt”. The customer sees the wrong product and price.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# Click the product name “Sauce Labs Bike Light”
+
+*Expected result:*
+
+# Bike Light detail page: name “Sauce Labs Bike Light”, price $9.99, its own image and description, URL {{/inventory-item.html?id=0}}
+
+*Actual result:* Detail page shows “Sauce Labs Bolt T-Shirt”, $15.99, a black T-shirt image and the T-shirt description, URL: {{/inventory-item.html?id=1. }}Bike Light detail page is absent and not among the listed product.
+
+*Related test:* F-17. (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (F-17 passed)
+
+*Notes:* The same pattern persists with the rest of the products listed.
+
+!Screen Recording 2026-11-26 at 12.48.29.mov|width=667,alt=""Screen Recording 2026-11-26 at 12.48.29.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,26/Nov/26 12:56 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-26 at 12.48.29.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10021,,,,{},,0|i0002f:,Major,,,,,,,To Do,26/Nov/26 12:44 PM
+“Remove” button on the product list does nothing,SAUCE-10,10012,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,High,,,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,26/Nov/26 12:57 PM,26/Nov/26 1:07 PM,26/Nov/26 1:13 PM,,,0,problem_user,products,REGRESSION,Run-3,,"*Frequency:* 3/3
+
+*Summary:* After adding a product, its “Remove” button on the Products page has no effect. The item stays in the cart.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# Click ""Add to cart"" on ""Sauce Lab Backpack"" listing
+# Click ""Remove"" on the same card
+
+*Expected result:*
+
+# 
+
+* The button ""Add to cart"" turns into a ""Remove"" button with a different look.
+* The cart icon shows a red 1.
+
+# 
+
+* The button ""Remove"" returns to ""Add to cart"" and the red number 1 disappears.
+
+*Actual result:* 
+
+# 
+
+* The button ""Add to cart"" turns into a Remove button with a different look.
+* The cart icon shows a red 1.
+
+# 
+
+* Remove button is nonresponsive when clicked on. The item is still in the cart.
+
+*Related test:* F-18, F-19 (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (F-18 passed)
+
+*Notes:* When attempted to add all 6 items to the cart, the “Add to cart” buttons for “Bolt T-Shirt”, “Fleece Jacket”, and “T-Shirt(Red)” were not responsive. 
+
+!Screen Recording 2026-11-26 at 13.06.53.mov|width=667,alt=""Screen Recording 2026-11-26 at 13.06.53.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,26/Nov/26 1:07 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-26 at 13.06.53.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10022,,,,{},,0|i0002k:,Major,,,,,,,To Do,26/Nov/26 12:57 PM
+"""Add to cart” doesn’t work for 3 products",SAUCE-11,10013,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,High,,,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,26/Nov/26 1:13 PM,26/Nov/26 1:19 PM,26/Nov/26 1:23 PM,,,0,cart,problem_user,products,REGRESSION,Run-3,"*Frequency:* 3/3
+
+*Summary:* Clicking “Add to cart” on Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket and Test.allTheThings() T-Shirt (Red) does nothing. Customers can’t buy half of the catalogue.
+
+*Preconditions:* Logged in as {{problem_user}}, Products page is open.
+
+*Steps:*
+
+# On the Products psge, click “Add to cart” on each of the 6 products, one by one
+# After each click, look at the button and the cart icon number
+
+*Expected result:* Each button changes to “Remove”; the cart icon shows 6.
+
+*Actual result:* Cart icon shows 3. The buttons for Bolt T-Shirt, Fleece Jacket and T-Shirt (Red) remain “Add to cart” when clicked.
+
+*Related test:* F-19 (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ Run 1 (F-19 passed)
+
+!Screen Recording 2026-11-26 at 13.06.53.mov|width=667,alt=""Screen Recording 2026-11-26 at 13.06.53.mov""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,26/Nov/26 1:19 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-26 at 13.06.53.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10023,,,,{},,0|i0002w:,Critical,,,,,,,To Do,26/Nov/26 1:13 PM
+"Last Name field doesn’t accept input, checkout can’t be completed",SAUCE-12,10014,Bug,To Do,SAUCE,SauceDemo_QA_BugReport,software,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,Highest,,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,26/Nov/26 1:22 PM,02/Dec/26 12:56 PM,02/Dec/26 12:55 PM,,,0,BLOCKER,checkout,problem_user,REGRESSION,Run-3,"*Frequency:* 3/3
+
+*Summary:* On the Checkout: Your Information page, Last Name field accepts no input. “Last Name is required” is always shown, so no order can be placed. Blocks 8 test cases.
+
+*Preconditions:* Logged in as {{problem_user}}, an item is in the cart.
+
+*Steps:*
+
+# Click the cart icon and then Checkout option
+# Type {{Dexter}} in First Name
+# Click Last Name and type {{Morgan}}
+# Type {{66100}} in Zip/Postal Code
+# Click Continue
+
+*Expected result:* _Morgan_ is typed in Last Name; Checkout: Overview is accessed.
+
+*Actual result:* 
+
+# Last Name field is nonresponsive when clicked on or typed in
+# First Name and Zip/Postal Code can be filled out
+# When clicked on Continue button, A red bar appears below Zip/Postal Code field: ""Error: Last Name is required"". All fields show a red X icon. You are on the checkout page.
+
+*Related test:* F-25 (Fail). Blocked: F-27, F-28, F-29, F-30, F-31, F-33, F-34, F-35. (Run 3, SauceDemoTesting sheet).
+
++*REGRESSION:*+ works with {{standard_user}} (Run 1: F-25 to F-31 passed).
+
+Notes: Possibly controlled by React's {{onChange}} event listener rather than static HTML/CSS, no obvious error seen in the Elements tab.
+
+!Screen Recording 2026-11-26 at 14.04.24.mov|width=667,alt=""Screen Recording 2026-11-26 at 14.04.24.mov""!
+
+!Screenshot 2026-11-26 at 14.11.04.png|width=667,alt=""Screenshot 2026-11-26 at 14.11.04.png""!
+
+!Screenshot 2026-11-26 at 14.12.35.png|width=667,alt=""Screenshot 2026-11-26 at 14.12.35.png""!","Chrome 156.0.8078.74
+
+macOS 15.7.3 MacBook
+
+ [+Swag Labs+|https://www.saucedemo.com/]
+
+user {{problem_user}}
+
+Build 3 (Run 1, 2026-11-23)",Ekaterina Zatloukal,712020:4b16fa22-4795-4691-a48e-3265e31a03a9,,,,,,,,,26/Nov/26 2:22 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screen Recording 2026-11-26 at 14.04.24.mov;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10025,26/Nov/26 2:22 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-26 at 14.11.04.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10024,26/Nov/26 2:22 PM;781c97ca-5686-41f2-b4cf-dd2f42f2c642;Screenshot 2026-11-26 at 14.12.35.png;https://illarekat23.atlassian.net/rest/api/3/attachment/content/10026,,{},,0|i00030:,Critical,,,,,,,To Do,26/Nov/26 1:22 PM
