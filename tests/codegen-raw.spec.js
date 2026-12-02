@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('CG-01 F-32 Raw recording: cancel on step 1', async ({ page }) => {
+test('CG-01 F-32 Cancel on step 1', async ({ page }) => {
 
   await page.goto('https://www.saucedemo.com/');
   await page.locator('[data-test="username"]').click();
