@@ -48,7 +48,7 @@ playwright.config.js               browsers, reporters, CI settings
 
 ## 1. Manual testing
 
-Test cases and results: [Google Sheet (view only)]([https://docs.google.com/spreadsheets/d/1GLKsUButmkwKSo1LBhOSOR1-CrPkuicX-_PEYzqao9U/edit?usp=sharing]); [text](tests/docs/manual-testing/SauceDemoTesting.pdf)
+Test cases and results: [Google Sheet](https://docs.google.com/spreadsheets/d/1GLKsUButmkwKSo1LBhOSOR1-CrPkuicX-_PEYzqao9U/edit?usp=sharing) [PDF export](tests/docs/manual-testing/SauceDemoTesting.pdf)
 
 Scope: login, product list, sorting, product details, cart, checkout, order completion, menu, session and footer links.
 Test design techniques: equivalence partitioning, edge cases, negative testing, risk-based regression.
@@ -67,7 +67,9 @@ Blocked tests reference the bug that blocks them.
 
 ## 2. Bug reports (Jira)
 
-All reports: (tests/docs/bug-reports/Jira.csv)
+All reports: [Jira.csv](tests/docs/bug-reports/Jira.csv) [PDF bug reports](tests/docs/bug-reports)
+
+> Bugs were tracked in Jira (project key SAUCE). Jira's free plan doesn't allow public access, so the issues are exported here as CSV and PDF.
 
 Each report contains: title, ID, severity, priority, summary, environment, preconditions, steps to reproduce,
 expected and actual result, frequency, logs/attachments (screenshots, video, Console output) and related test cases.
@@ -87,7 +89,15 @@ expected and actual result, frequency, logs/attachments (screenshots, video, Con
 | SAUCE-11 | "Add to cart” doesn’t work for 3 products | Critical / High | Run 3 | Open |
 | SAUCE-12 | Last Name field doesn’t accept input, checkout can’t be completed | Blocker / Highest | Run 3 | Open |
 
-[Jira board](https://illarekat23.atlassian.net/jira/software/projects/SAUCE/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiYzMyOGI0NzhhNzAyNGFkZGE0YWU4NTgwNGNlN2I3NTgiLCJwIjoiaiJ9)
+### Test documentation
+
+- **Test cases and test runs (Google Sheets):** [SauceDemo manual test runs](https://docs.google.com/spreadsheets/d/1GLKsUButmkwKSo1LBhOSOR1-CrPkuicX-_PEYzqao9U/edit?usp=sharing)
+- **Bug reports (Jira export):** [Jira.csv](tests/docs/bug-reports/Jira.csv) and [PDF bug reports](tests/docs/bug-reports): 12 bugs, SAUCE-1 to SAUCE-12
+- **Screenshots:** [tests/docs/screenshots](tests/docs/screenshots)
+- **Manual testing documents:** [tests/docs/manual-testing](tests/docs/manual-testing)
+
+> Bugs were tracked in Jira (project key SAUCE). Jira's free plan doesn't allow public access,
+> so the issues are exported as CSV and PDF.
 
 ---
 
