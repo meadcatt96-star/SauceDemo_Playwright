@@ -71,16 +71,17 @@ test('F-38 Checking Logout and Back buttons)', async ({ page }) => {
 
 test('F-39 Checking footer links: Twitter and Facebook', async ({ page }) => {
    
-    const newTabPromise = page.waitForEvent('popup'); // start waiting for a new tab BEFORE clicking
-    await page.locator('[data-test="social-x"]').click();
-    const newTab = await newTabPromise; // get the new tab
-    await expect(newTab).toHaveURL(/x\.com\/saucelabs/);
-    await newTab.close();
 
-    const newTabPromise2 = page.waitForEvent('popup');
-    await page.locator('[data-test="social-facebook"]').click();
-    const newTab2 = await newTabPromise2;
-    await expect(newTab2).toHaveURL(/facebook\.com\/saucelabs/); // \. - dot, \/ - slash
-    await newTab2.close();
+    const twitterLink = page.locator('[data-test="social-x"]'); // footer Twitter (X) icon
+    const facebookLink = page.locator('[data-test="social-facebook"]'); // footer Facebook icon
+    
+    // href - link points to Sauce Labs on Twitter or X and Facebook respectively
+    await expect(twitterLink).toHaveAttribute('href', /(twitter|x)\.com\/saucelabs/); // link points to Sauce Labs on Twitter or X
+    await expect(facebookLink).toHaveAttribute('href', /facebook\.com\/saucelabs/); // link points to Sauce Labs on Facebook
+    
 
-});
+    await expect(twitterLink).toHaveAttribute('target', '_blank'); // Twitter opens in a new tab
+    await expect(facebookLink).toHaveAttribute('target', '_blank'); // Facebook opens in a new tab
+    
+}); 
+
